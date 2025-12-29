@@ -1,0 +1,120 @@
+# LinkedIn Automation Simulator - Configuration File
+# ⚠️ EDUCATIONAL PURPOSE ONLY - NOT FOR REAL USE
+# This configuration file controls the behavior of the LinkedIn automation simulator.
+# All operations are performed on mock/simulated data only.
+
+app:
+  name: "LinkedIn Automation Simulator"
+  version: "1.0.0"
+  mode: "development" # development, production, test
+  description: "Educational POC demonstrating browser automation concepts"
+
+# Logging configuration
+logging:
+  level: "info" # debug, info, warn, error
+  format: "json" # json or text
+  output: "stdout" # stdout, file, or path to log file
+  max_log_size_mb: 100
+  max_backups: 3
+
+# Database configuration (SQLite)
+database:
+  driver: "sqlite"
+  path: "./data/simulator.db"
+  max_open_conns: 5
+  max_idle_conns: 2
+  conn_max_lifetime_seconds: 3600
+
+# Authentication simulation
+auth:
+  # Simulated user credentials (NOT REAL)
+  username: "demo.user@example.com"
+  password: "demo_password"
+  # Mock session configuration
+  session_timeout_minutes: 60
+  mock_user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+
+# Search simulation
+search:
+  # Mock search parameters
+  keywords:
+    - "software engineer"
+    - "product manager"
+    - "data scientist"
+  # Results per search
+  results_per_search: 50
+  # Mock data source
+  mock_data_file: "./data/mock-profiles/profiles.json"
+
+# Connection automation simulation
+connect:
+  # Daily limits (rate limiting)
+  max_connections_per_day: 50
+  max_connection_requests_per_hour: 10
+  # Cooldown between actions (milliseconds)
+  cooldown_min_ms: 1000
+  cooldown_max_ms: 5000
+  # Connection message templates
+  default_message: "Hi {firstName}, I'd like to connect and explore mutual opportunities!"
+  personalized_messages_enabled: true
+
+# Message sending simulation
+message:
+  # Message templates with variables
+  templates:
+    greeting: "Hi {firstName}, "
+    standard: "I noticed your {industry} background. Would love to discuss {topic}!"
+    followup: "Just checking in - are you open to discussing {opportunity}?"
+  # Typing simulation
+  typing_speed_wpm: 60 # words per minute
+  typo_chance_percent: 5
+  # Message delay between sends
+  message_delay_min_ms: 3000
+  message_delay_max_ms: 8000
+
+# Stealth & Human Behavior Simulation
+stealth:
+  # Mouse movement simulation using Bezier curves
+  mouse_enabled: true
+  mouse_duration_ms: 500
+  # Randomized delays and pauses
+  random_pause_min_ms: 100
+  random_pause_max_ms: 500
+  # Scrolling simulation
+  scroll_enabled: true
+  scroll_items_per_action: 3
+  # Business hours activity (only simulate activity during these hours)
+  business_hours_enabled: true
+  business_hours_start: "09:00"
+  business_hours_end: "17:00"
+  # Timezone for business hours
+  timezone: "UTC"
+  # Random user agent rotation
+  user_agent_rotation_enabled: true
+
+# Actions configuration
+actions:
+  # Maximum daily actions
+  max_actions_per_day: 100
+  # Action sequence
+  enabled_actions:
+    - "search"
+    - "connect"
+    - "message"
+  # Randomize order of actions
+  randomize_order: true
+
+# Export and reporting
+reporting:
+  enabled: true
+  export_format: "json" # json, csv
+  export_path: "./reports"
+  include_statistics: true
+  include_timestamps: true
+
+# Educational metadata
+metadata:
+  disclaimer: "This project is for EDUCATIONAL PURPOSES ONLY. Do not use on real LinkedIn or any service."
+  intended_use: "Learning browser automation, API simulation, and anti-bot concept understanding"
+  author: "Educational Team"
+  year: 2024
